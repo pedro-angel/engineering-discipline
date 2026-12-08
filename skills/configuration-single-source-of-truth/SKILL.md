@@ -1,6 +1,6 @@
 ---
 name: configuration-single-source-of-truth
-description: Use when a value (project id, model name, threshold, version, dependency pin) is about to be declared in a second file, or when two copies of a value have drifted.
+description: Use when adding a Dockerfile, CI job, README section, script, or test that repeats a version, dependency pin, model name, threshold, port, or project id already declared elsewhere in the repository, or when two copies of such a value disagree.
 ---
 
 # One Canonical Source per Fact; Everything Else Derives

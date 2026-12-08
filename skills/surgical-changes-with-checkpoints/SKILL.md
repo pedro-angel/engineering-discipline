@@ -1,6 +1,6 @@
 ---
 name: surgical-changes-with-checkpoints
-description: Use when a change is about to grow beyond its stated intent, before an edit that can break a working state (migration, dependency bump, refactor, infrastructure change), or when writing a commit message.
+description: Use when asked to upgrade, migrate, refactor, restructure, merge, or split code, or to bump a dependency; when a change is about to grow beyond what was asked; and when about to commit.
 ---
 
 # Smallest Correct Diff, Checkpoint Commits, Commits as Decision Records

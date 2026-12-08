@@ -1,6 +1,6 @@
 ---
 name: hexagonal-with-enforced-contracts
-description: Use when building or restructuring an application that calls external systems (LLM providers, databases, cloud SDKs, HTTP APIs), or when an SDK import is about to enter business logic.
+description: Use when adding code that calls an LLM API, a database or ORM, a cloud SDK, or a third-party HTTP API; when starting or restructuring a service that does; when replacing an in-memory or stub data layer with a real one; or when an SDK import is about to enter business logic.
 ---
 
 # Hexagonal Boundaries Enforced by an Import Checker

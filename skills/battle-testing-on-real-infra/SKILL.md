@@ -1,6 +1,6 @@
 ---
 name: battle-testing-on-real-infra
-description: Use when about to call an integration, a deployment, or a hard guarantee (durability, idempotency, resume, failover) done, when a live test suite exists but no required gate runs it, or when a path is about to be marked skipped for lack of infrastructure.
+description: Use when writing a PR description, release note, ticket-closing comment, or status update that says an integration, migration, or deployment works; when the only evidence is mocked, in-memory, or dry-run tests; when a durability, idempotency, resume, or failover guarantee is about to be claimed; or when a live test is about to be skipped for lack of infrastructure.
 ---
 
 # Done Means Validated Live, End to End

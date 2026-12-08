@@ -1,6 +1,6 @@
 ---
 name: currency-and-audit-before-trust
-description: Use when reusing or modifying inherited code that has no known provenance or no test pinning its behavior, when a dangerous construct (privilege-bypass flag, wildcard grant, eval, unbounded egress) appears in code or config, or when a load-bearing claim or a security-relevant or irreversible action rests on a recalled fact.
+description: Use when calling, wrapping, copying in, or modifying vendored, copied, or contractor-written code or scripts whose origin or tests are unknown; when code or config contains curl piped to a shell, a permission-bypass flag, a wildcard grant, eval, or unbounded egress; or when an irreversible or security-relevant step relies on a remembered fact.
 ---
 
 # Recalled Facts Are Hypotheses; Inherited Code Is Untrusted Until Observed

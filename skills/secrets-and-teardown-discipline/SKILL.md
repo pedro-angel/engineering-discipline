@@ -1,6 +1,6 @@
 ---
 name: secrets-and-teardown-discipline
-description: Use when handling credentials or .env files, writing infrastructure-as-code that grants roles or creates secrets, standing up ephemeral cloud resources, or provisioning inside a project or account someone else owns.
+description: Use when a request contains or asks to store an API key, token, password, or connection string (in code, config, .env, or infrastructure-as-code), when writing infrastructure-as-code that grants roles or creates secrets, when standing up temporary cloud resources, or when provisioning in a project or account someone else owns.
 ---
 
 # Secrets, Least Privilege, Teardown, and Scope Ownership

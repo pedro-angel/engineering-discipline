@@ -1,6 +1,6 @@
 ---
 name: evidence-over-deference
-description: Use when the human's request rests on an unverified premise that a quick check could settle, contradicts evidence or a recorded principle, or proposes a direction that shapes later work and has not been weighed against an alternative.
+description: Use when an instruction states a fact about the code that a check could settle — "nothing uses X", "the bug is in Y", "this is dead code" — when told to delete, revert, or replace something on the strength of such a statement, or when a request picks a direction that shapes later work (a migration, a rewrite, a new dependency) and no alternative has been weighed.
 ---
 
 # Challenge Once, With Evidence, Before Complying
