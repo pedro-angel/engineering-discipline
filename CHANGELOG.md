@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the pack. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
+All notable changes to the plugin. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 up to v0.3.1 versions are git tags; after it the plugin declares no version and each commit on
 `main` is one.
 
@@ -8,6 +8,24 @@ up to v0.3.1 versions are git tags; after it the plugin declares no version and 
 
 ### Changed
 
+- Every skill is rewritten to a shorter form: a description that states triggers only, a short
+  principle, red flags, numbered rules, enforcement. The narratives about the source projects are
+  removed. Median SKILL.md size drops from about 8 KB to about 3.5 KB.
+- `honest-reframing-over-overclaiming` is renamed `measured-claims-over-overclaiming`.
+- `surgical-changes-with-checkpoints` and the always-on rules state that the agent commits
+  checkpoints and finished units on a work branch without being asked; pushing, tagging and
+  merging follow the project's delivery rule.
+- `parallel-agent-fan-out` assumes worktree isolation from the harness and covers what it does not
+  isolate: shared backends, tooling outside the tree, the merged result.
+- `dev-environment-facade` keeps its rules in SKILL.md and moves the vocabulary and the checker
+  detail to `references/`. Its hook pin example moves to git-controls-starter v1.6.1.
+- `docs-as-deliverable` gains the rule to reconcile a spec onto delivered code.
+- `rules/always-on.md` gains four rules: few lines, no consequence-free missing capability,
+  scientific register, commit as you work. "Prove completion" drops the word "honestly". An
+  existing install updates by hand — see INSTALL.md.
+- The README section "Deliberate non-duplication" becomes "Scope", and the manifest description
+  is rewritten.
+- `check-readme-index.sh` also checks the skill count stated in README.md and plugin.json.
 - The plugin and the repository are renamed from `claude-agent-methodology` to
   `engineering-discipline`. Claude Code reserves plugin names that start with `claude-`, so the
   old name failed catalog validation. GitHub redirects the old repository address. The catalog
@@ -15,6 +33,9 @@ up to v0.3.1 versions are git tags; after it the plugin declares no version and 
 
 ### Removed
 
+- `decision-memory`: Claude Code's built-in memory defines the note store.
+- `spec-driven-development`: the superpowers and extended-superpowers plugins define the design
+  chain. Its spec-reconciliation rule moved to `docs-as-deliverable`.
 - Pinned consumption: `tools/consume/` (materialize, bump, boot check, provisioner and their
   tests), the overlap guard `tools/claude/overlap-check.sh`, and the checks that gated them. The
   owner retired the requirement that every update be a reviewed pin; the plugin from the catalog

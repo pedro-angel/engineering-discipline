@@ -3,12 +3,12 @@
 [![checks](https://github.com/pedro-angel/engineering-discipline/actions/workflows/checks.yml/badge.svg)](https://github.com/pedro-angel/engineering-discipline/actions/workflows/checks.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-An engineering methodology for Claude Code agents: 19 skills for task-matched depth and a set of always-on rules for every reply, distributed as a Claude Code plugin.
+Engineering discipline for Claude Code agents: 17 skills that load when a task matches, and a short set of always-on rules for every reply. Distributed as a Claude Code plugin.
 
 ## What's in the repo
 
 ```text
-skills/                 One directory per skill; each SKILL.md carries rules, red flags, worked examples.
+skills/                 One directory per skill: SKILL.md with triggers, red flags, rules, enforcement.
 rules/always-on.md      The rules that bind every turn — append them to your ~/.claude/CLAUDE.md.
 scripts/checks/         The validators CI runs on this repo.
 INSTALL.md              Install, rules, verification, updates.
@@ -21,71 +21,74 @@ claude plugin marketplace add pedro-angel/claude-plugins
 claude plugin install engineering-discipline@pedro-angel
 ```
 
-The plugin is the only supported way to consume the skills. Every commit on `main` is a new version. The always-on rules and the update commands are in **[INSTALL.md](INSTALL.md)**.
+Every commit on `main` is a new version. The always-on rules and the update commands are in **[INSTALL.md](INSTALL.md)**.
 
-## Deliberate non-duplication
+## Scope
 
-This pack does not duplicate capabilities the superpowers and extended-superpowers plugins already provide — environment research, adversarial review, acceptance testing, and definition-of-done gating live there. Running those plugins alongside this pack produces zero overlapping skills.
+Each skill states a rule set for one engineering situation. The plugin leaves these to Claude Code itself and to the superpowers and extended-superpowers plugins, and does not repeat them:
+
+- Session memory and notes — Claude Code's built-in memory.
+- The design chain (research, brainstorming, spec, plan) — superpowers and extended-superpowers.
+- Probing a dependency before design, adversarial review, acceptance tests, the definition-of-done gate — extended-superpowers.
+- Briefing a single subagent, worktree isolation — Claude Code and superpowers.
+
+The skills work without those plugins.
 
 ## The skills
 
-### Designing before building
+### Scoping the design
 
 | Skill | Use it when |
 | --- | --- |
-| [spec-driven-development](skills/spec-driven-development/SKILL.md) | Starting a non-trivial feature, or docs and code have drifted apart |
-| [decision-memory](skills/decision-memory/SKILL.md) | A decision would otherwise be re-derived from scratch next session |
-| [seams-over-speculation](skills/seams-over-speculation/SKILL.md) | A design or request generalizes beyond the present requirement |
+| [seams-over-speculation](skills/seams-over-speculation/SKILL.md) | A design or request carries behavior no present requirement exercises |
+| [hexagonal-with-enforced-contracts](skills/hexagonal-with-enforced-contracts/SKILL.md) | The app calls external systems — databases, LLMs, cloud SDKs, HTTP APIs |
+| [configuration-single-source-of-truth](skills/configuration-single-source-of-truth/SKILL.md) | A value is about to be declared in a second file |
+| [dev-environment-facade](skills/dev-environment-facade/SKILL.md) | Adding a Makefile, naming targets, or wiring tests to a local stack |
 
-### Structuring the system
-
-| Skill | Use it when |
-| --- | --- |
-| [hexagonal-with-enforced-contracts](skills/hexagonal-with-enforced-contracts/SKILL.md) | The app touches external systems — databases, LLMs, cloud SDKs, HTTP APIs |
-| [configuration-single-source-of-truth](skills/configuration-single-source-of-truth/SKILL.md) | A value is about to be duplicated across scripts, code, docs, and CI |
-| [dev-environment-facade](skills/dev-environment-facade/SKILL.md) | Wiring the dev workflow — local stack, test tiers, gate commands |
-
-### Changing code without breaking it
+### Changing code
 
 | Skill | Use it when |
 | --- | --- |
-| [surgical-changes-with-checkpoints](skills/surgical-changes-with-checkpoints/SKILL.md) | Every edit — smallest correct diff, checkpoint before risky work |
-| [additive-default-off-feature-flags](skills/additive-default-off-feature-flags/SKILL.md) | Adding a capability to something that already works |
-| [currency-and-audit-before-trust](skills/currency-and-audit-before-trust/SKILL.md) | Reusing inherited code, or making a security-relevant claim |
+| [surgical-changes-with-checkpoints](skills/surgical-changes-with-checkpoints/SKILL.md) | A change may exceed its intent, a risky edit is about to start, or a commit is being written |
+| [additive-default-off-feature-flags](skills/additive-default-off-feature-flags/SKILL.md) | Adding a capability to a system that already has dependents |
+| [currency-and-audit-before-trust](skills/currency-and-audit-before-trust/SKILL.md) | Reusing inherited code, or finding a dangerous construct |
 
-### Proving it actually works
+### Proving it works
 
 | Skill | Use it when |
 | --- | --- |
-| [battle-testing-on-real-infra](skills/battle-testing-on-real-infra/SKILL.md) | About to call an integration or deployment "done" |
+| [battle-testing-on-real-infra](skills/battle-testing-on-real-infra/SKILL.md) | About to call an integration, deployment, or hard guarantee done |
 | [grounded-verifiable-gates](skills/grounded-verifiable-gates/SKILL.md) | An LLM's output decides what happens next |
-| [honest-reframing-over-overclaiming](skills/honest-reframing-over-overclaiming/SKILL.md) | A live result contradicts the story you hoped to tell |
+| [measured-claims-over-overclaiming](skills/measured-claims-over-overclaiming/SKILL.md) | A result contradicts the intended claim, or a fixture is about to change so a metric passes |
+| [docs-as-deliverable](skills/docs-as-deliverable/SKILL.md) | Shipping code, or changing behavior a doc or spec describes |
 
 ### Working with humans and other agents
 
 | Skill | Use it when |
 | --- | --- |
-| [evidence-over-deference](skills/evidence-over-deference/SKILL.md) | A request rests on a premise you can check, or a direction you haven't weighed |
-| [reversible-by-default-confirm-consequential](skills/reversible-by-default-confirm-consequential/SKILL.md) | An agent can touch systems you don't own |
-| [parallel-agent-fan-out](skills/parallel-agent-fan-out/SKILL.md) | Fanning out many write-capable sub-agents across one build |
+| [evidence-over-deference](skills/evidence-over-deference/SKILL.md) | A request rests on a checkable premise or an un-weighed direction |
+| [parallel-agent-fan-out](skills/parallel-agent-fan-out/SKILL.md) | Dispatching several write-capable subagents on one build |
+| [reversible-by-default-confirm-consequential](skills/reversible-by-default-confirm-consequential/SKILL.md) | An agent can reach systems it does not own, or an action has an irreversible downstream effect |
 | [autonomous-self-improvement-loop-safety](skills/autonomous-self-improvement-loop-safety/SKILL.md) | Building automation that edits, tests, or deploys itself |
 
-### Security, secrets, and handoff
+### Security
 
 | Skill | Use it when |
 | --- | --- |
 | [structural-security-boundary](skills/structural-security-boundary/SKILL.md) | Containing untrusted or agent-generated execution |
 | [secrets-and-teardown-discipline](skills/secrets-and-teardown-discipline/SKILL.md) | Handling credentials, infrastructure-as-code, or ephemeral cloud |
-| [docs-as-deliverable](skills/docs-as-deliverable/SKILL.md) | Shipping or handing off code |
 
-Two phrases bind narrowly everywhere: "real infrastructure / live system" means a genuine instance provisioned for the purpose, never the production estate; destructive verbs bind only to resources the current process, test, or change itself created.
+Two phrases have one meaning in every skill:
 
-## Philosophy
+- "Real infrastructure" or "live system" means a genuine instance provisioned for the purpose, never the production estate.
+- Destructive verbs apply only to resources the current process, test, or change created.
 
-- **Process before code.** Run the relevant process skill before implementing — don't back-fill the design afterward.
-- **Machines enforce, not memory.** A linter, a gate, a session hook — encode the discipline so it survives the next contributor who didn't read this.
-- **Reality is the only proof.** Mocks prove wiring; only a live run proves the guarantee. An unverified claim is a hope.
-- **Reversible by default, a human on the irreversible 1%.** Cheap, undoable work flows freely; consequential acts pause for approval.
+## Principles
+
+- **A machine enforces the rule.** A linter, a gate, or a hook holds a rule when no one remembers it. Each skill has an Enforcement section saying what a machine can check.
+- **A live run is the proof.** Mocks show wiring. A claim without an observation is unverified.
+- **Reversible by default.** Undoable work proceeds; an irreversible act waits for a human who has been told its effect.
+- **Design ahead, build for the present requirement.**
 
 ## License
 
