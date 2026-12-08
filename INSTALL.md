@@ -8,7 +8,7 @@ What you end up with:
 
 | Artifact | Path | Job |
 | --- | --- | --- |
-| The tier symlink | `~/.claude/skills/claude-agent-methodology` | one link → the pinned, read-only export; serves every project |
+| The tier symlink | `~/.claude/skills/engineering-discipline` | one link → the pinned, read-only export; serves every project |
 | The consumer store | `~/.methodology-consumer/` | materializations, the boot check, its log, your `bump` command |
 | Always-on rules | `~/.claude/CLAUDE.md` | the every-turn rules, loaded into every session |
 | A SessionStart hook | in `~/.claude/settings.json` | runs the boot check at each session start |
@@ -27,8 +27,8 @@ once interactively and log in) — the Step 5 session checks need a working sess
 ## Step 2 — get the pack and choose the pin
 
 ```sh
-git clone https://github.com/pedro-angel/claude-agent-methodology ~/claude-agent-methodology
-PACK=~/claude-agent-methodology
+git clone https://github.com/pedro-angel/engineering-discipline ~/engineering-discipline
+PACK=~/engineering-discipline
 SHA=$(git -C "$PACK" rev-parse origin/main)     # or a specific reviewed commit / tag
 echo "pinning: $SHA"
 ```
@@ -58,7 +58,7 @@ The rules that must bind every turn live in user memory, not in a skill. Idempot
 re-run after a bump:
 
 ```sh
-TIER=$(readlink "$HOME/.claude/skills/claude-agent-methodology")
+TIER=$(readlink "$HOME/.claude/skills/engineering-discipline")
 grep -q 'Reader-first communication' "$HOME/.claude/CLAUDE.md" 2>/dev/null \
   || cat "$TIER/rules/always-on.md" >> "$HOME/.claude/CLAUDE.md"
 ```
@@ -75,7 +75,7 @@ CROOT=\$HOME/.methodology-consumer
 [ \$# -eq 1 ] || { echo "usage: bump <ref-or-sha>" >&2; exit 1; }
 git -C "\$PACK" fetch origin >/dev/null 2>&1 || true
 sha=\$(git -C "\$PACK" rev-parse --verify "\${1}^{commit}")
-sh "\$PACK/tools/consume/bump.sh" "\$PACK" "\$sha" "\$sha" "\$CROOT/mat" "\$HOME/.claude/skills/claude-agent-methodology"
+sh "\$PACK/tools/consume/bump.sh" "\$PACK" "\$sha" "\$sha" "\$CROOT/mat" "\$HOME/.claude/skills/engineering-discipline"
 tail -1 "\$CROOT/.methodology-bootcheck.log" 2>/dev/null || true
 EOF
 chmod +x "$HOME/.methodology-consumer/bump"
@@ -85,11 +85,11 @@ chmod +x "$HOME/.methodology-consumer/bump"
 
 ```sh
 # 1. the tier resolves with the expected skill count
-wc -l "$(readlink "$HOME/.claude/skills/claude-agent-methodology")/.skillset"   # 19
+wc -l "$(readlink "$HOME/.claude/skills/engineering-discipline")/.skillset"   # 19
 
 # 2. a real session fires the boot check
 claude -p "reply with exactly: ok" >/dev/null 2>&1 || true
-tail -1 "$HOME/.methodology-consumer/.methodology-bootcheck.log"   # METHODOLOGY OK — tier claude-agent-methodology, 19 skill(s)
+tail -1 "$HOME/.methodology-consumer/.methodology-bootcheck.log"   # METHODOLOGY OK — tier engineering-discipline, 19 skill(s)
 
 # 3. the rules reach a fresh session
 claude -p "Do not use tools. Does your context contain a section titled 'Reader-first communication'? Answer INHERITED or NOT PRESENT."
@@ -127,7 +127,7 @@ A bump keeps the previous materialization; rollback is re-pointing one symlink:
 
 ```sh
 ls "$HOME/.methodology-consumer/mat/"
-ln -sfn "$HOME/.methodology-consumer/mat/<previous-sha>" "$HOME/.claude/skills/claude-agent-methodology"
+ln -sfn "$HOME/.methodology-consumer/mat/<previous-sha>" "$HOME/.claude/skills/engineering-discipline"
 ```
 
 After a bump, re-run the Step 4 rules block (the guard makes it free) and the Step 5 checks.
@@ -135,7 +135,7 @@ After a bump, re-run the Step 4 rules block (the guard makes it free) and the St
 ## Uninstalling
 
 ```sh
-rm "$HOME/.claude/skills/claude-agent-methodology"
+rm "$HOME/.claude/skills/engineering-discipline"
 rm -rf "$HOME/.methodology-consumer"
 ```
 

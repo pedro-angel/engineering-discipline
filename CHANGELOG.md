@@ -5,6 +5,17 @@ versions are the git tags consumers pin (`TAG` + asserted commit).
 
 ## [Unreleased]
 
+### Changed
+
+- The plugin and the repository are renamed from `claude-agent-methodology` to
+  `engineering-discipline`. Claude Code reserves plugin names that start with `claude-`, so the
+  old name failed catalog validation. GitHub redirects the old repository address. The catalog
+  `pedro-angel/claude-plugins` carries a `renames` entry, so plugin installs migrate on update.
+- The tier symlink that pinned consumption creates is now
+  `~/.claude/skills/engineering-discipline`. A consumer provisioned under the old name keeps
+  working with its own `bump` command; to adopt the new name, remove the old symlink and
+  provision again as INSTALL.md describes.
+
 ## [v0.3.1] — 2026-08-30
 
 ### Removed

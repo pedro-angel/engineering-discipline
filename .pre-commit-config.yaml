@@ -1,4 +1,4 @@
-# .pre-commit-config.yaml — claude-agent-methodology
+# .pre-commit-config.yaml — engineering-discipline
 #
 # Setup:  pre-commit install --install-hooks
 # CI re-runs THIS SAME FILE (.github/workflows/checks.yml), so local and CI cannot drift.
