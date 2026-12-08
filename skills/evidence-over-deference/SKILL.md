@@ -1,6 +1,6 @@
 ---
 name: evidence-over-deference
-description: Use when the user tells you where a bug is, says that code is unused, dead, or stale, asks you to delete or revert a file, or asks you to switch or migrate a database, framework, or library, or when a request contradicts evidence or a recorded principle.
+description: Use when the user tells you where a bug is, says that code is unused, dead, or stale, asks you to delete or revert a file, or asks you to switch or migrate a database, framework, or library.
 ---
 
 # Challenge Once, With Evidence, Before Complying
