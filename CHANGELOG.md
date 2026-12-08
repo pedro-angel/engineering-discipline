@@ -1,7 +1,8 @@
 # Changelog
 
 All notable changes to the pack. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
-versions are the git tags consumers pin (`TAG` + asserted commit).
+up to v0.3.1 versions are git tags; after it the plugin declares no version and each commit on
+`main` is one.
 
 ## [Unreleased]
 
@@ -11,10 +12,16 @@ versions are the git tags consumers pin (`TAG` + asserted commit).
   `engineering-discipline`. Claude Code reserves plugin names that start with `claude-`, so the
   old name failed catalog validation. GitHub redirects the old repository address. The catalog
   `pedro-angel/claude-plugins` carries a `renames` entry, so plugin installs migrate on update.
-- The tier symlink that pinned consumption creates is now
-  `~/.claude/skills/engineering-discipline`. A consumer provisioned under the old name keeps
-  working with its own `bump` command; to adopt the new name, remove the old symlink and
-  provision again as INSTALL.md describes.
+
+### Removed
+
+- Pinned consumption: `tools/consume/` (materialize, bump, boot check, provisioner and their
+  tests), the overlap guard `tools/claude/overlap-check.sh`, and the checks that gated them. The
+  owner retired the requirement that every update be a reviewed pin; the plugin from the catalog
+  `pedro-angel/claude-plugins` is the only supported way to consume the skills. A machine
+  provisioned the old way: remove the symlink in `~/.claude/skills/`, the consumer store
+  `~/.methodology-consumer/` and its `SessionStart` entries in `~/.claude/settings.json`, then
+  install the plugin as INSTALL.md describes.
 
 ## [v0.3.1] — 2026-08-30
 
