@@ -1,6 +1,6 @@
 ---
 name: surgical-changes-with-checkpoints
-description: Use when asked to upgrade, migrate, refactor, or restructure code, merge or split modules, or bump a dependency; when a change is about to grow beyond what was asked; or when about to commit.
+description: Use when asked to upgrade, migrate, refactor, or restructure code, merge or split modules, or bump a dependency; when a change is about to grow beyond what was asked; or when writing a commit message or preparing a release.
 ---
 
 # Smallest Correct Diff, Checkpoint Commits, Commits as Decision Records
@@ -26,7 +26,7 @@ Change what the task requires and nothing else. Commit a known-good state before
 
 1. **Bound the change to the stated intent.** Restate the goal in one sentence and touch only what it requires. Note unrelated improvements separately. State the scope where it helps review: "no content edits; no code touched".
 2. **Match existing conventions:** style, naming, error handling, file layout.
-3. **Commit without being asked.** If the current branch is the default branch, create a work branch first. On it, commit a checkpoint before risky work ("checkpoint: working X before Y") and commit each finished unit. Committing is local and reversible. Pushing, tagging, and merging follow the project's delivery rule and the human's instructions. A release the human requested is the exception to the work-branch rule: commit the version bump on the branch the project releases from (the default branch unless the release procedure names another), push that branch, then tag the pushed commit. Where the project delivers through pull requests, open the pull request and tag after it merges. Never tag a commit the remote release branch does not contain.
+3. **Commit without being asked.** If the current branch is the default branch, create a work branch first. On it, commit a checkpoint before risky work ("checkpoint: working X before Y") and commit each finished unit. Committing is local and reversible. Pushing, tagging, and merging follow the project's delivery rule and the human's instructions. A requested release is the exception. Where the project merges through pull requests, put the bump on a work branch, open the pull request, and tag the merge commit. Otherwise commit the bump on the release branch, push it, and tag the pushed commit. Never tag a commit the remote release branch does not contain.
 4. **Hold the commit when the human asks to inspect first.** Leave the change uncommitted and hand it over for review.
 5. **One reason per commit,** with a conventionally typed prefix (`fix:`, `feat:`, `refactor:`, `docs:`, `test:`, `chore:`), mapped to the project's convention where it differs.
 6. **Commits are decision records.** State what changed and why. When the body spans concerns, group it by dimension: Code / Tests / Docs / Fixtures / Infra. Cite the evidence that validates the claim: test output, a results file, a reproduced bug, a live run. List defects found and fixed on the way.
@@ -47,3 +47,4 @@ Diff minimality is judgment, and it is reviewable: the message states the one mo
 - [battle-testing-on-real-infra](../battle-testing-on-real-infra/SKILL.md)
 - [additive-default-off-feature-flags](../additive-default-off-feature-flags/SKILL.md)
 - [parallel-agent-fan-out](../parallel-agent-fan-out/SKILL.md)
+- [reversible-by-default-confirm-consequential](../reversible-by-default-confirm-consequential/SKILL.md)

@@ -5,7 +5,7 @@ description: Use when a design, a request, or a diff carries behavior no present
 
 # The Future Belongs in the Design, Not the Diff
 
-Design looks ahead; code does not. In design, name where change is likely and shape the boundary so that change stays cheap — a seam. In implementation, build only what the present requirement exercises. A seam costs one boundary and adds no behavior. A speculative feature costs code, tests, docs, and review for its whole life, and the future it guessed usually arrives in a different shape.
+Design looks ahead; code does not. In design, name where change is likely and shape the boundary so that change stays cheap — a seam. In implementation, build only what the present requirement exercises. A seam costs one boundary and adds no behavior. A speculative feature costs code, tests, docs, and review for its whole life, and the requirement it anticipated usually differs from the one that later arrives.
 
 ## When to use
 

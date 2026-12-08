@@ -10,7 +10,7 @@ A fact not just observed from the current primary source is a hypothesis. It doe
 ## When to use
 
 - A load-bearing, security-relevant, or irreversible step depends on memory, a document, a prior note, or another agent's report.
-- Inherited or unfamiliar code is about to be reused or changed.
+- Inherited code is about to be reused or changed.
 - A dangerous construct is found: a privilege-bypass flag, a wildcard grant, an `eval`, unbounded network egress.
 
 ## Red flags
@@ -29,7 +29,7 @@ A fact not just observed from the current primary source is a hypothesis. It doe
 
 ## Dangerous constructs
 
-1. **Presence is the finding.** Reachability does not matter; one later edit can re-arm a dead construct.
+1. **Presence is the finding.** Reachability does not matter; one later edit can make a dead construct reachable again.
 2. **Parse; do not string-match.** Whether a line is a comment, a string, or executed is a parse question. A pattern-match verdict is defense in depth that fails toward asking; it is never the safety boundary.
 3. **Resolve on discovery.** Prove it inert with a machine check, record a disposition with its reason, or remove it through a normal reviewed change. A live grant, rule, or config owned by someone else goes to its owner; it is not changed on the finder's authority.
 
@@ -37,7 +37,7 @@ A fact not just observed from the current primary source is a hypothesis. It doe
 
 1. **Reading the source does not establish trust.** Trust comes from observed behavior under controlled execution, plus provenance. Calling or wrapping inherited code is reuse, not only copying or editing it: before new code depends on a unit, read it and state what it catches, retries, or discards. A call needs that statement; a characterization test is required before modifying inherited code, not before calling it.
 2. **Characterize before changing.** Write the test against the unmodified code and run it green before the first edit; a test written after the edit pins the new behavior, not the old. Use the test framework the existing tests use and a runner the environment already has. If the repository has no tests or no runner, use the language's standard-library test module and say so.
-3. **Every inherited unit carries provenance:** where it came from, when, and what shows it still holds. Code with no provenance and no behavioral test is untrusted. Record a disposition or delete it through a reviewed change.
+3. **Every inherited unit carries provenance:** where it came from, when, and what shows it still holds. Before modifying or copying in a unit with no provenance and no behavioral test, treat it as untrusted: record a disposition or delete it through a reviewed change.
 
 ## Enforcement
 

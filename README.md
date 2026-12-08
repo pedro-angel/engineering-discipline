@@ -49,7 +49,7 @@ The skills work without those plugins.
 
 | Skill | Use it when |
 | --- | --- |
-| [surgical-changes-with-checkpoints](skills/surgical-changes-with-checkpoints/SKILL.md) | Asked to upgrade, migrate, or refactor; a change grows beyond the request; about to commit |
+| [surgical-changes-with-checkpoints](skills/surgical-changes-with-checkpoints/SKILL.md) | Asked to upgrade, migrate, or refactor; a change grows beyond the request; writing a commit message or preparing a release |
 | [additive-default-off-feature-flags](skills/additive-default-off-feature-flags/SKILL.md) | Adding a capability to a system that already has dependents |
 | [currency-and-audit-before-trust](skills/currency-and-audit-before-trust/SKILL.md) | Calling or changing code of unknown origin, finding a dangerous construct, or acting on a remembered fact |
 
@@ -60,7 +60,7 @@ The skills work without those plugins.
 | [battle-testing-on-real-infra](skills/battle-testing-on-real-infra/SKILL.md) | Claiming an integration, migration, or deployment works, or skipping a live test |
 | [grounded-verifiable-gates](skills/grounded-verifiable-gates/SKILL.md) | An LLM's output decides what happens next |
 | [measured-claims-over-overclaiming](skills/measured-claims-over-overclaiming/SKILL.md) | A result contradicts the claim, a fixture is about to change so a metric passes, or results are being summarized |
-| [docs-as-deliverable](skills/docs-as-deliverable/SKILL.md) | Shipping code, or changing behavior a doc or spec describes |
+| [docs-as-deliverable](skills/docs-as-deliverable/SKILL.md) | Writing a README, runbook, or spec, handing a project over, or changing documented behavior |
 
 ### Working with humans and other agents
 

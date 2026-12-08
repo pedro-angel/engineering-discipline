@@ -27,7 +27,7 @@ When a result contradicts the intended claim, the claim changes and carries the 
 
 1. **Rewrite the claim, not the corpus.** State the measured result with its numbers: "ranked third", not "ranks first". Cite only ranks and rates that were measured. The gap is a reason for a stronger fix, not something to conceal.
 2. **Propagate the correction** to every artifact that carried the claim — the client-facing doc and the original design spec — and cross-link them.
-3. **Ground truth changes only by explicit agreement.** If changing a fixture or test seems necessary, stop and ask first.
+3. **Ground truth changes only by explicit agreement.** If changing a fixture, label, or expected value would make a failing metric pass, stop and ask first.
 4. **Keep the corpus balanced:** true negatives, over-flag stressors, and planted positives. A detector that flags everything must fail the suite.
 5. **Record label debt.** A real but unlabeled finding is logged and grows the golden set. It is not scored as a false positive or a pass.
 6. **Defer explicitly.** Mark unfinished work "deferred" with the exact missing precondition. In a written report or doc, give limitations their own section. State the scope of "proven": one passing case is an existence proof, not a robustness result.

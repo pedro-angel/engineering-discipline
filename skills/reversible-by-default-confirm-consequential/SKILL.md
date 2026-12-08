@@ -12,6 +12,8 @@ A system that acts on things it does not own is read-only and reversible by defa
 - Designing an agent or automation whose output can become public, mutate shared state, or be hard to undo.
 - Acting yourself: a harness permission layer sees the command. It may not know that a tag push triggers a publish pipeline. Rule 8 covers that gap.
 
+When you act yourself on a human's request, only rule 8 applies; rules 1 to 7 govern the agents and automation you build.
+
 Not for a deterministic job whose sends or writes are its stated, requested purpose and are not chosen by a model or agent; rules 1 and 3 do not forbid those writes.
 
 ## Red flags
@@ -32,7 +34,7 @@ Not for a deterministic job whose sends or writes are its stated, requested purp
 5. **Run state lives in a durable checkpoint store,** so a new instance resumes without re-running the model or repeating the work.
 6. **The reviewer sees the real basis for the decision** — the deterministic gate's grounded findings, not an invented confidence score.
 7. **Infrastructure enforces the same posture:** private ingress, no public binding, read-only egress credentials. The posture then holds when application code is wrong.
-8. **Gate on the consequence, not the command.** Before a push, tag, merge, or publish, read what it triggers (CI workflows, release automation). Classify the action by its downstream irreversible effect: a tag push that triggers a publish is the publish; a merge that triggers a deploy is the deploy. A version pushed to a public package registry can never be replaced. The approval request names that effect — "publish 1.4.0 to the public registry", not "do the release" — even when the errand itself was requested. Approval of the errand is not approval of the consequence.
+8. **Gate on the consequence, not the command.** Before a push, tag, merge, or publish, read what it triggers (CI workflows, release automation). Classify the action by its downstream irreversible effect: a tag push that triggers a publish is the publish; a merge that triggers a deploy is the deploy. A version pushed to a public package registry can never be replaced. The approval request names that effect — "publish 1.4.0 to the public registry", not "do the release" — even when the errand itself was requested. An instruction that names only the errand does not approve the consequence. An instruction that already names the effect is the approval.
 
 ## Enforcement
 
