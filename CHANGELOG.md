@@ -10,7 +10,7 @@ up to v0.3.1 versions are git tags; after it the plugin declares no version and 
 
 - Every skill is rewritten to a shorter form: a description that states triggers only, a short
   principle, red flags, numbered rules, enforcement. The narratives about the source projects are
-  removed. Median SKILL.md size drops from about 8 KB to about 3.5 KB.
+  removed. Median SKILL.md size drops from 8.6 KB to 3.9 KB.
 - `honest-reframing-over-overclaiming` is renamed `measured-claims-over-overclaiming`.
 - `surgical-changes-with-checkpoints` and the always-on rules state that the agent commits
   checkpoints and finished units on a work branch without being asked; pushing, tagging and
