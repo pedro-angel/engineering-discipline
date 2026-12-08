@@ -12,8 +12,7 @@
 # Portable POSIX sh; zero runtime deps beyond grep/sed/awk/sort.
 set -u
 
-# A repo with no workflows has nothing to pin — that's a pass, not "ran against
-# nothing" (this hook is consumed remotely by repos that may not use Actions at all).
+# A repo with no workflows has nothing to pin — that is a pass.
 dir=".github/workflows"
 [ -d "$dir" ] || { echo "ok: no $dir — nothing to pin"; exit 0; }
 
