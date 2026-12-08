@@ -37,14 +37,6 @@ repos:
         stages: [commit-msg]
         args: [feat, fix, docs, chore, refactor, test, build, ci, perf, style, revert]
 
-  # ---- shell lint over the tooling ------------------------------------------
-  - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: v0.11.0.1
-    hooks:
-      - id: shellcheck
-        files: ^tools/(consume|claude)/(.+\.sh|tests/t_[A-Za-z0-9_]+)$
-        types: [file]
-
   # ---- PROJECT-INVARIANT VALIDATORS ----------------------------------------
   - repo: local
     hooks:
@@ -75,25 +67,6 @@ repos:
         name: "no private identifier (hostname, internal name) enters the repo"
         language: script
         entry: scripts/checks/check-no-private-identifiers.sh
-        pass_filenames: false
-      # ---- CONSUMPTION-TOOLCHAIN GATE ----------------------------------------
-      - id: check-consume-deny-paths
-        name: "consumption deny-path gate: enumerated set complete + each passes (fail-closed)"
-        language: script
-        entry: tools/consume/check-consume-deny-paths.sh
-        files: ^tools/consume/
-        pass_filenames: false
-      - id: run-consume-tests
-        name: "consumption toolchain: positive test suite passes"
-        language: script
-        entry: tools/consume/run-consume-tests.sh
-        files: ^tools/consume/
-        pass_filenames: false
-      - id: check-no-marketplace-artifacts
-        name: "no marketplace/signing artifacts"
-        language: script
-        entry: tools/consume/check-no-marketplace-artifacts.sh
-        files: ^tools/consume/
         pass_filenames: false
       - id: check-commit-trailer
         name: "commit body carries a provenance trailer"

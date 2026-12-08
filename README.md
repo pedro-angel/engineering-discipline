@@ -3,28 +3,29 @@
 [![checks](https://github.com/pedro-angel/engineering-discipline/actions/workflows/checks.yml/badge.svg)](https://github.com/pedro-angel/engineering-discipline/actions/workflows/checks.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-An engineering methodology for Claude Code agents: 19 skills for task-matched depth, a set of always-on rules for every reply, and tooling that makes consumption pinned, verified, and duplicate-free.
+An engineering methodology for Claude Code agents: 19 skills for task-matched depth and a set of always-on rules for every reply, distributed as a Claude Code plugin.
 
 ## What's in the repo
 
 ```text
 skills/                 One directory per skill; each SKILL.md carries rules, red flags, worked examples.
 rules/always-on.md      The rules that bind every turn — append them to your ~/.claude/CLAUDE.md.
-tools/consume/          Pinned consumption: materialize, bump, boot check, provisioner, tests.
-tools/claude/           Machine guard: a skill-overlap SessionStart check.
 scripts/checks/         The validators CI runs on this repo.
-INSTALL.md              Step by step, from a bare user to a verified install.
+INSTALL.md              Install, rules, verification, updates.
 ```
 
-## How consumption works
+## Install
 
-One symlink in `~/.claude/skills/` points at a read-only export of one reviewed commit. A boot check runs at every session start and reports `OK`, `MISSING`, or `PARTIAL`. Updates are deliberate: a bump reviews the diff and re-points the symlink; the previous pin stays for one-command rollback. The overlap guard warns, inside the session itself, if any skill here ever collides with a skill another installed plugin provides.
+```sh
+claude plugin marketplace add pedro-angel/claude-plugins
+claude plugin install engineering-discipline@pedro-angel
+```
 
-Install: **[INSTALL.md](INSTALL.md)**.
+The plugin is the only supported way to consume the skills. Every commit on `main` is a new version. The always-on rules and the update commands are in **[INSTALL.md](INSTALL.md)**.
 
 ## Deliberate non-duplication
 
-This pack does not duplicate capabilities the superpowers and extended-superpowers plugins already provide — environment research, adversarial review, acceptance testing, and definition-of-done gating live there. Running those plugins alongside this pack produces zero overlapping skills, and the overlap guard enforces that this stays true.
+This pack does not duplicate capabilities the superpowers and extended-superpowers plugins already provide — environment research, adversarial review, acceptance testing, and definition-of-done gating live there. Running those plugins alongside this pack produces zero overlapping skills.
 
 ## The skills
 
