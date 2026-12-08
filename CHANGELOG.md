@@ -31,7 +31,8 @@ up to v0.3.1 versions are git tags; after it the plugin declares no version and 
   old name failed catalog validation. GitHub redirects the old repository address. The catalog
   `pedro-angel/claude-plugins` carries a `renames` entry, so plugin installs migrate on update.
 - Nine skills and `rules/always-on.md` close gaps found in behavior tests that compared agents with
-  and without the plugin. `rules/always-on.md` gains the rule "Gate on the consequence", and its
+  and without the plugin. `rules/always-on.md` gains the rules "Gate on the consequence" and "Leave the machine as you found
+  it", and its
   "Commit as you work" rule gains the exception for a requested release. An existing install
   copies these rules by hand — see INSTALL.md.
 - Nine skill descriptions are rewritten to name the tasks and artifacts that trigger them, and

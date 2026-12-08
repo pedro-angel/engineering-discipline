@@ -1,6 +1,6 @@
 ---
 name: reversible-by-default-confirm-consequential
-description: Use when writing an agent, bot, script, or scheduled job that sends email or messages, closes or edits tickets, issues refunds or payments, pushes to repositories, or changes production data; when asked to tag, release, publish, or deploy; or when about to take an action whose downstream effect is irreversible, such as a tag push that triggers a publish.
+description: Use when writing an agent or bot, or a script or scheduled job driven by model output, that sends email or messages, closes or edits tickets, issues refunds or payments, pushes to repositories, or changes production data; when asked to tag, release, publish, or deploy; or when about to take an action whose downstream effect is irreversible, such as a tag push that triggers a publish.
 ---
 
 # Reversible by Default; Durable Human Approval for Consequential Acts
