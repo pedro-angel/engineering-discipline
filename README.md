@@ -1,6 +1,6 @@
-# claude-agent-methodology
+# engineering-discipline
 
-[![checks](https://github.com/pedro-angel/claude-agent-methodology/actions/workflows/checks.yml/badge.svg)](https://github.com/pedro-angel/claude-agent-methodology/actions/workflows/checks.yml)
+[![checks](https://github.com/pedro-angel/engineering-discipline/actions/workflows/checks.yml/badge.svg)](https://github.com/pedro-angel/engineering-discipline/actions/workflows/checks.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 An engineering methodology for Claude Code agents: 19 skills for task-matched depth, a set of always-on rules for every reply, and tooling that makes consumption pinned, verified, and duplicate-free.

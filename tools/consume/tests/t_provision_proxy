@@ -23,12 +23,12 @@ BUMP_ASSUME_YES=1 sh "$IC" "$p"        "$sha" "$p/rootA"          "$p/cfgA"     
 BUMP_ASSUME_YES=1 sh "$IC" "$cl/pack"  "$sha" "$p/rootB"          "$p/cfgB"        >/dev/null 2>&1 || { scrub "$p" "$cl" "$homeC"; fail "provision B (local-clone worker) failed"; }
 BUMP_ASSUME_YES=1 HOME="$homeC" sh "$IC" "$p" "$sha" "$homeC/.methodology" "$homeC/.claude" >/dev/null 2>&1 || { scrub "$p" "$cl" "$homeC"; fail "provision C (distinct-\$HOME) failed"; }
 
-gA=$(run_rc sh "$BC" "$p/cfgA/skills" claude-agent-methodology)
-gB=$(run_rc sh "$BC" "$p/cfgB/skills" claude-agent-methodology)
-gC=$(run_rc sh "$BC" "$homeC/.claude/skills" claude-agent-methodology)
-ra=$(readlink "$p/cfgA/skills/claude-agent-methodology")
-rb=$(readlink "$p/cfgB/skills/claude-agent-methodology")
-rc=$(readlink "$homeC/.claude/skills/claude-agent-methodology")
+gA=$(run_rc sh "$BC" "$p/cfgA/skills" engineering-discipline)
+gB=$(run_rc sh "$BC" "$p/cfgB/skills" engineering-discipline)
+gC=$(run_rc sh "$BC" "$homeC/.claude/skills" engineering-discipline)
+ra=$(readlink "$p/cfgA/skills/engineering-discipline")
+rb=$(readlink "$p/cfgB/skills/engineering-discipline")
+rc=$(readlink "$homeC/.claude/skills/engineering-discipline")
 scrub "$p" "$cl" "$homeC"
 
 { [ "$gA" -eq 0 ] && [ "$gB" -eq 0 ] && [ "$gC" -eq 0 ]; } || fail "a consumer did not boot-check green (A=$gA B=$gB C=$gC)"

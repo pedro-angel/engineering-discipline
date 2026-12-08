@@ -30,7 +30,7 @@ croot=$3
 cfg=$4
 { command -v jq >/dev/null 2>&1 || command -v python3 >/dev/null 2>&1; } \
   || die "provisioning needs a JSON tool (jq or python3) to merge settings.json safely"
-tier=claude-agent-methodology
+tier=engineering-discipline
 # croot/cfg are embedded (single-quoted) in a shell hook command below; a single
 # quote in either would break that quoting. Reject it fail-closed (config paths
 # never contain one) rather than shell-escaping for a case that shouldn't arise.

@@ -11,7 +11,7 @@ set -u
 CFG=$HOME/.claude
 CROOT=$HOME/.methodology-consumer
 LOG=$CROOT/.methodology-bootcheck.log
-TIER=$CFG/skills/claude-agent-methodology
+TIER=$CFG/skills/engineering-discipline
 tier_name=$(basename "$TIER")
 [ -f "$TIER/.skillset" ] || exit 0
 tier_slugs=$(cat "$TIER/.skillset")
