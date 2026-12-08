@@ -1,6 +1,6 @@
 ---
 name: seams-over-speculation
-description: Use when a design, a request, or a diff carries behavior no present requirement exercises, or when deciding how much of an anticipated future need to build now — "make it generic", a plugin system, an unused parameter, flag, or config key.
+description: Use when a design, a request, or a diff carries behavior no present requirement exercises, or when deciding how much of an anticipated future need to build now — "make it generic", "make it pluggable", "so we can add more later", a plugin system or registry, an unused parameter, flag, or config key.
 ---
 
 # The Future Belongs in the Design, Not the Diff
