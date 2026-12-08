@@ -41,34 +41,34 @@ The skills work without those plugins.
 | Skill | Use it when |
 | --- | --- |
 | [seams-over-speculation](skills/seams-over-speculation/SKILL.md) | A design or request carries behavior no present requirement exercises |
-| [hexagonal-with-enforced-contracts](skills/hexagonal-with-enforced-contracts/SKILL.md) | The app calls external systems — databases, LLMs, cloud SDKs, HTTP APIs |
-| [configuration-single-source-of-truth](skills/configuration-single-source-of-truth/SKILL.md) | A value is about to be declared in a second file |
+| [hexagonal-with-enforced-contracts](skills/hexagonal-with-enforced-contracts/SKILL.md) | Adding code that calls an LLM API, a database, a cloud SDK, or an HTTP API |
+| [configuration-single-source-of-truth](skills/configuration-single-source-of-truth/SKILL.md) | A new file repeats a value declared elsewhere, or two copies of a value disagree |
 | [dev-environment-facade](skills/dev-environment-facade/SKILL.md) | Adding a Makefile, naming targets, or wiring tests to a local stack |
 
 ### Changing code
 
 | Skill | Use it when |
 | --- | --- |
-| [surgical-changes-with-checkpoints](skills/surgical-changes-with-checkpoints/SKILL.md) | A change may exceed its intent, a risky edit is about to start, or a commit is being written |
+| [surgical-changes-with-checkpoints](skills/surgical-changes-with-checkpoints/SKILL.md) | Asked to upgrade, migrate, or refactor; a change grows beyond the request; about to commit |
 | [additive-default-off-feature-flags](skills/additive-default-off-feature-flags/SKILL.md) | Adding a capability to a system that already has dependents |
-| [currency-and-audit-before-trust](skills/currency-and-audit-before-trust/SKILL.md) | Reusing inherited code, or finding a dangerous construct |
+| [currency-and-audit-before-trust](skills/currency-and-audit-before-trust/SKILL.md) | Calling or changing code of unknown origin, finding a dangerous construct, or acting on a remembered fact |
 
 ### Proving it works
 
 | Skill | Use it when |
 | --- | --- |
-| [battle-testing-on-real-infra](skills/battle-testing-on-real-infra/SKILL.md) | About to call an integration, deployment, or hard guarantee done |
+| [battle-testing-on-real-infra](skills/battle-testing-on-real-infra/SKILL.md) | Claiming an integration, migration, or deployment works, or skipping a live test |
 | [grounded-verifiable-gates](skills/grounded-verifiable-gates/SKILL.md) | An LLM's output decides what happens next |
-| [measured-claims-over-overclaiming](skills/measured-claims-over-overclaiming/SKILL.md) | A result contradicts the intended claim, or a fixture is about to change so a metric passes |
+| [measured-claims-over-overclaiming](skills/measured-claims-over-overclaiming/SKILL.md) | A result contradicts the claim, a fixture is about to change so a metric passes, or results are being summarized |
 | [docs-as-deliverable](skills/docs-as-deliverable/SKILL.md) | Shipping code, or changing behavior a doc or spec describes |
 
 ### Working with humans and other agents
 
 | Skill | Use it when |
 | --- | --- |
-| [evidence-over-deference](skills/evidence-over-deference/SKILL.md) | A request rests on a checkable premise or an un-weighed direction |
+| [evidence-over-deference](skills/evidence-over-deference/SKILL.md) | An instruction states a checkable fact, contradicts evidence, or picks an un-weighed direction |
 | [parallel-agent-fan-out](skills/parallel-agent-fan-out/SKILL.md) | Dispatching several write-capable subagents on one build |
-| [reversible-by-default-confirm-consequential](skills/reversible-by-default-confirm-consequential/SKILL.md) | An agent can reach systems it does not own, or an action has an irreversible downstream effect |
+| [reversible-by-default-confirm-consequential](skills/reversible-by-default-confirm-consequential/SKILL.md) | Writing automation that sends, edits, pays, or pushes, or asked to tag, release, publish, or deploy |
 | [autonomous-self-improvement-loop-safety](skills/autonomous-self-improvement-loop-safety/SKILL.md) | Building automation that edits, tests, or deploys itself |
 
 ### Security
@@ -76,7 +76,7 @@ The skills work without those plugins.
 | Skill | Use it when |
 | --- | --- |
 | [structural-security-boundary](skills/structural-security-boundary/SKILL.md) | Containing untrusted or agent-generated execution |
-| [secrets-and-teardown-discipline](skills/secrets-and-teardown-discipline/SKILL.md) | Handling credentials, infrastructure-as-code, or ephemeral cloud |
+| [secrets-and-teardown-discipline](skills/secrets-and-teardown-discipline/SKILL.md) | A request holds a credential, infrastructure-as-code grants roles, or temporary cloud is stood up |
 
 Two phrases have one meaning in every skill:
 

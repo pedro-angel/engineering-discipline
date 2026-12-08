@@ -1,6 +1,6 @@
 ---
 name: evidence-over-deference
-description: Use when an instruction states a fact about the code that a check could settle — "nothing uses X", "the bug is in Y", "this is dead code" — when told to delete, revert, or replace something on the strength of such a statement, or when a request picks a direction that shapes later work (a migration, a rewrite, a new dependency) and no alternative has been weighed.
+description: Use when an instruction states a fact about the code that a check could settle — "nothing uses X", "the bug is in Y", "this is dead code" — or contradicts evidence or a recorded principle, when told to delete, revert, or replace something on the strength of such a statement, or when a request picks a direction that shapes later work (a migration, a rewrite, a new dependency) and no alternative has been weighed.
 ---
 
 # Challenge Once, With Evidence, Before Complying

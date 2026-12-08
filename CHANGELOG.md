@@ -32,7 +32,10 @@ up to v0.3.1 versions are git tags; after it the plugin declares no version and 
   `pedro-angel/claude-plugins` carries a `renames` entry, so plugin installs migrate on update.
 - Nine skills and `rules/always-on.md` close gaps found in behavior tests that compared agents with
   and without the plugin. `rules/always-on.md` gains "Gate on the consequence" and the rule that a
-  release tag goes on a commit the default branch contains; an existing install updates by hand.
+  release tag goes on a commit already on the remote release branch; an existing install updates
+  by hand.
+- Eight skill descriptions are rewritten to name the tasks and artifacts that trigger them, and
+  the README skill table follows the current descriptions.
 
 ### Removed
 

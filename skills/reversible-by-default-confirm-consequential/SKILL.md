@@ -12,6 +12,8 @@ A system that acts on things it does not own is read-only and reversible by defa
 - Designing an agent or automation whose output can become public, mutate shared state, or be hard to undo.
 - Acting yourself: a harness permission layer sees the command. It may not know that a tag push triggers a publish pipeline. Rule 8 covers that gap.
 
+Not for a deterministic job whose sends or writes are its stated, requested purpose and are not chosen by a model or agent; rules 1 and 3 do not forbid those writes.
+
 ## Red flags
 
 - "It is a small write; I will add a flag to disable it later."
@@ -23,9 +25,9 @@ A system that acts on things it does not own is read-only and reversible by defa
 
 ## The rule
 
-1. **Read-only is an invariant, not a flag.** External adapters expose read operations only. The single write side effect goes to the system's own store.
+1. **Read-only is an invariant, not a flag.** The external adapters an agent or model drives expose read operations only. The single write side effect goes to the system's own store.
 2. **A regression test pins the invariant.** Drive every external adapter method through a recording transport and assert that only read operations were sent.
-3. **Pause before any consequential action.** The agent proposes; an authorized human approves. No automatic publish, merge, send, or mutation.
+3. **Pause before any consequential action a model or agent chooses.** The agent proposes; an authorized human approves. No automatic publish, merge, send, or mutation.
 4. **Persist before waiting.** Write the report and the proposed action to the store before entering the wait state, so the paused run is reviewable and resumable after a crash, a deploy, or scale-to-zero.
 5. **Run state lives in a durable checkpoint store,** so a new instance resumes without re-running the model or repeating the work.
 6. **The reviewer sees the real basis for the decision** — the deterministic gate's grounded findings, not an invented confidence score.

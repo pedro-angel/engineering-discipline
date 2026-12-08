@@ -33,7 +33,7 @@ The rules below cover that remainder.
 
 1. **Pre-wire the shared seams before dispatch.** The coordinator creates the registry, the stubs each unit replaces, and the shared fixtures and config, and commits them: a worktree is created from a commit, so uncommitted seams are absent from every agent's tree. Each agent fills a leaf.
 2. **Each agent gets a disjoint ownership manifest:** the exact files it may create or modify. A file another unit imports is a shared seam even inside an owned directory; cut ownership along the import graph.
-3. **Isolate the environment where units can collide.** Give each agent its own working tree, and its own virtualenv or container where the stack has one, when units can touch the same file or write shared build output. When the manifests are disjoint files and nothing installs into the tree, one shared tree plus the join-time check that each agent's diff touched only its manifest is enough. In any environment the agents share — one tree, one virtualenv, one global toolchain — only the coordinator installs or uninstalls packages or edits global config.
+3. **Isolate the environment where units can collide.** Give each agent its own working tree, and its own virtualenv or container where the stack has one, when units can touch the same file or write shared build output. When the manifests are disjoint files and nothing installs into the tree, one shared tree plus the join-time manifest check is enough. In a shared tree, agents do not stage or commit; the coordinator attributes changes by manifest and commits at the join. In any environment the agents share — one tree, one virtualenv, one global toolchain — only the coordinator installs or uninstalls packages or edits global config.
 4. **Resources on a shared live backend are namespaced.** The backend is one provisioned for the build, never production. Each agent prefixes what it creates (`<unit>-…`), touches nothing it did not create, and cleans up in a finalizer that always runs, including on failure.
 5. **The coordinator re-runs each unit's gate** — tests, type check, lint, live run — against the merged tree and reads the exit code.
 6. **The join is serial.** The coordinator merges each agent's branch where agents have their own trees, integrates the content agents return for shared seams, and runs the whole suite once at the point of integration. A merge conflict on a shared file is a process failure to prevent, not something to resolve afterwards.
@@ -42,7 +42,7 @@ The rules below cover that remainder.
 
 ## Enforcement
 
-- Ownership manifests as data, with a join-time check that each agent's diff touched only its manifest; violations are reverted.
+- Ownership manifests as data, with a join-time manifest check; violations are reverted. With separate trees, each agent's branch diff touches only its manifest. In a shared tree, every file in the diff against the dispatch commit belongs to exactly one manifest.
 - A finalizer that queries the shared backend for un-prefixed leftovers.
 - Each unit's gate re-run by the coordinator on the merged tree.
 - The whole-scope review as a required final stage.
