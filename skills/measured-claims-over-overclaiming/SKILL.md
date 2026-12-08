@@ -1,6 +1,6 @@
 ---
 name: measured-claims-over-overclaiming
-description: Use when a live result, benchmark, or eval contradicts the claim the design or spec makes, when a fixture, label, or threshold is about to change so that a metric passes, or when choosing which number to report.
+description: Use when a live result, benchmark, or eval contradicts the claim the design or spec makes, when a fixture, label, or threshold is about to change so that a metric passes, when choosing which number to report, or when writing a results section, launch note, headline, or summary from eval or benchmark numbers.
 ---
 
 # Change the Claim to Match the Measurement
@@ -33,7 +33,7 @@ When a result contradicts the intended claim, the claim changes and carries the 
 6. **Defer explicitly.** Mark unfinished work "deferred" with the exact missing precondition. In a written report or doc, give limitations their own section. State the scope of "proven": one passing case is an existence proof, not a robustness result.
 7. **Measurement overrides intuition.** When the harness shows an idea regresses, yours or the user's, drop it.
 8. **Pin a known gap as a test that passes by design.** The test asserts the documented limitation still holds, so a change to that property fails the suite. It checks the pinned technical fact, not the prose around it: a stale sentence still passes, so the claim is still propagated by hand (rule 2).
-9. **Lead with the broadest result.** A whole-corpus figure leads; a slice is labelled as a slice. Name the specific failing cases as tuning targets.
+9. **The overall figure comes first, before any favorable slice.** The first number in a headline, summary, or results section is the whole-corpus figure; a slice follows it and is labelled as a slice. Name the specific failing cases as tuning targets.
 
 ## Enforcement
 

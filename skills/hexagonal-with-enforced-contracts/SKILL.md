@@ -17,6 +17,7 @@ Not for a script or a one-file tool with no domain logic to protect.
 ## Red flags
 
 - "I will import the SDK here in the logic; it is one call."
+- "The SDK import is lazy, inside the default factory, so the core stays clean."
 - "We will all remember to keep the cloud client out of the core."
 - "I will inject it as `Any` for now and type it later."
 - "The real cloud adapter comes first; the local stub can wait."
@@ -25,9 +26,9 @@ Not for a script or a one-file tool with no domain logic to protect.
 ## The rule
 
 1. **Name and order the layers:** driving (CLI, HTTP, jobs) → adapters → application (use cases) → domain (pure logic and models). Dependencies point inward. The domain imports nothing but itself and the standard library.
-2. **Every external collaborator is a port** — an interface or Protocol for storage, LLM, retrieval, clock, mailer. The application depends on the port's signature.
+2. **Every external collaborator is a port** — an interface or Protocol for storage, LLM, retrieval, clock, mailer. The application depends on the port's signature. The default adapter does not live in the core module: no SDK import in a use-case file, including a lazy import inside a default factory. When asked to put a feature next to core code, put the use case there and the SDK call in an adapter module that the caller injects or a factory selects.
 3. **An untyped seam is a defect.** A collaborator injected as `Any`, `object`, or `interface{}` hides a dependency on the implementation. Give it a port type and pin each adapter with a conformance test: instantiate the adapter and assert it satisfies the port.
-4. **Machine-checked contracts encode the boundary.** Configure an import checker (Python: import-linter; Java: ArchUnit; TypeScript: dependency-cruiser or eslint-plugin-boundaries; Go: go-arch-lint) with a layers contract and a forbidden-imports contract naming every external library banned from the domain — the agent framework, the HTTP client, and also the validation and serialization libraries.
+4. **Machine-checked contracts encode the boundary.** Configure an import checker (Python: import-linter; Java: ArchUnit; TypeScript: dependency-cruiser or eslint-plugin-boundaries; Go: go-arch-lint) with a layers contract and a forbidden-imports contract naming every external library banned from the domain — the agent framework, the HTTP client, and also the validation and serialization libraries. The change that introduces the first port adds the import contract when the repository has a linter config or CI; otherwise the hand-off names the contract as the missing enforcement. Installing a new tool still waits for the human's request.
 5. **Cross-cutting modules get edge contracts.** Config and telemetry are imported everywhere; forbid them from importing driving, adapters, and application.
 6. **The check runs in the standard gate** — the one command every developer and CI run (`make check`, a pre-merge job) — beside lint and tests.
 7. **Develop against a local twin behind the production port** — a local model server, an in-memory store, a fake API — selected by an environment-driven factory, so moving to production is a config change.

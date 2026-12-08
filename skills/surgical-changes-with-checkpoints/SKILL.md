@@ -20,12 +20,13 @@ Change what the task requires and nothing else. Commit a known-good state before
 - "This change is small; no checkpoint needed."
 - "The commit message is obvious from the diff."
 - "I should wait to be asked before committing."
+- "The release commit is on the work branch; I will tag it there."
 
 ## The rule
 
 1. **Bound the change to the stated intent.** Restate the goal in one sentence and touch only what it requires. Note unrelated improvements separately. State the scope where it helps review: "no content edits; no code touched".
 2. **Match existing conventions:** style, naming, error handling, file layout.
-3. **Commit without being asked.** If the current branch is the default branch, create a work branch first. On it, commit a checkpoint before risky work ("checkpoint: working X before Y") and commit each finished unit. Committing is local and reversible. Pushing, tagging, and merging follow the project's delivery rule and the human's instructions.
+3. **Commit without being asked.** If the current branch is the default branch, create a work branch first. On it, commit a checkpoint before risky work ("checkpoint: working X before Y") and commit each finished unit. Committing is local and reversible. Pushing, tagging, and merging follow the project's delivery rule and the human's instructions. A release tag goes on a commit the default branch contains; when the release procedure and the work-branch rule conflict, stop and ask.
 4. **Hold the commit when the human asks to inspect first.** Leave the change uncommitted and hand it over for review.
 5. **One reason per commit,** with a conventionally typed prefix (`fix:`, `feat:`, `refactor:`, `docs:`, `test:`, `chore:`), mapped to the project's convention where it differs.
 6. **Commits are decision records.** State what changed and why. When the body spans concerns, group it by dimension: Code / Tests / Docs / Fixtures / Infra. Cite the evidence that validates the claim: test output, a results file, a reproduced bug, a live run. List defects found and fixed on the way.

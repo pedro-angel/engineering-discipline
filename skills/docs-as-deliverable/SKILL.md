@@ -20,12 +20,13 @@ Documentation is held to the same standard as code. It describes what the system
 - "This describes how it should work."
 - "I will hand-type the config table."
 - "Nobody runs the example commands literally."
+- "I will install the package into a temporary environment to check the README."
 - "The spec was right when we wrote it."
 
 ## The rule
 
 1. **Present tense, about what exists.** One authoritative statement per fact; link instead of repeating.
-2. **Verify every concrete claim against the source:** each signature, flag, endpoint, environment variable, and default. A claim that cannot be verified is not made. Commands are claims: run every copy-paste command as written against the current repo.
+2. **Verify every concrete claim against the source:** each signature, flag, endpoint, environment variable, and default. A claim that cannot be verified is not made. Commands are claims: run every copy-paste command as written against the current repo, with the tools already installed. When a command needs an install you are not cleared to do (network, package index, system packages), do not install it; mark the command unverified in the doc and name what it needs.
 3. **Diagrams are code.** Embed parseable diagrams (Mermaid or equivalent): a context view, a sequence diagram for multi-step or pause/resume flows, a state machine for lifecycles, and a swap map showing which interfaces have which interchangeable implementations. Beside a graph-shaped diagram, put a small node/edge table so prose, picture, and code can be checked against each other. If the docs pipeline cannot render the fence, provision the renderer first.
 4. **The diagram changes in the same commit as the code.**
 5. **Generate tables and excerpts.** Flags, routes, config keys, and embedded workflow or config excerpts come from the code or link to the canonical file. No hand-maintained copy.

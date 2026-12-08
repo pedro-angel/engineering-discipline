@@ -19,6 +19,7 @@ A fact not just observed from the current primary source is a hypothesis. It doe
 - "It is probably a comment / probably dead code."
 - "I will verify that later."
 - "The suite passes and the code is here, so it is trustworthy."
+- "I only call the vendored helper; I am not changing it."
 
 ## Currency
 
@@ -34,8 +35,8 @@ A fact not just observed from the current primary source is a hypothesis. It doe
 
 ## Inherited code
 
-1. **Reading the source does not establish trust.** Trust comes from observed behavior under controlled execution, plus provenance.
-2. **Characterize before changing.** Pin what the code does now in a test, so a behavior change fails visibly.
+1. **Reading the source does not establish trust.** Trust comes from observed behavior under controlled execution, plus provenance. Calling or wrapping inherited code is reuse, not only copying or editing it: observe what the unit does — what it catches, retries, or discards — before new code depends on it.
+2. **Characterize before changing.** Write the test against the unmodified code and run it green before the first edit; a test written after the edit pins the new behavior, not the old. Use the test framework the existing tests use and a runner the environment already has.
 3. **Every inherited unit carries provenance:** where it came from, when, and what shows it still holds. Code with no provenance and no behavioral test is untrusted. Record a disposition or delete it through a reviewed change.
 
 ## Enforcement
