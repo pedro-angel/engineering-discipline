@@ -21,6 +21,12 @@ fi
 if [ -n "$extra" ]; then
   echo "FAIL: README index lists non-existent skills:"; printf '  %s\n' $extra; status=1
 fi
+# The skill count is hand-typed in README.md and plugin.json; it must equal the directory count.
+n=$(wc -l < "$dirs" | tr -d ' ')
+for f in README.md .claude-plugin/plugin.json; do
+  grep -qE "(^|[^0-9])$n skills" "$f" || {
+    echo "FAIL: $f does not state \"$n skills\" (skills/ has $n directories)"; status=1; }
+done
 if [ "$status" -eq 0 ]; then
   echo "ok: README index == skills/ dirs ($(wc -l < "$dirs" | tr -d ' ') rows)"
 fi

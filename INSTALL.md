@@ -45,6 +45,15 @@ claude plugin update engineering-discipline@pedro-angel
 To update without running these commands, turn on auto-update for the marketplace in `/plugin` >
 Marketplaces.
 
+Step 2 appends the always-on rules once and does not update them. When CHANGELOG.md reports a
+change to `rules/always-on.md`, update the section in `~/.claude/CLAUDE.md` by hand and keep your own additions. This shows the
+difference from the section's heading to the end of the file:
+
+```sh
+RULES=$(ls -t "$HOME"/.claude/plugins/cache/pedro-angel/engineering-discipline/*/rules/always-on.md | head -1)
+sed -n '/^# Global rules — every session, every project/,$p' "$HOME/.claude/CLAUDE.md" | diff "$RULES" -
+```
+
 ## Uninstalling
 
 ```sh
