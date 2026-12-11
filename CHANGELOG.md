@@ -6,6 +6,13 @@ up to v0.3.1 versions are git tags; after it the plugin declares no version and 
 
 ## [Unreleased]
 
+### Added
+
+- A `SessionStart` hook (`hooks/hooks.json`) loads `rules/always-on.md` into every session, so the
+  rules reach cloud sessions and other hosts where nothing is appended to `~/.claude/CLAUDE.md`.
+  INSTALL.md step 2 no longer appends them: a machine that did should remove that section, or the
+  rules load twice.
+
 ### Changed
 
 - Every skill is rewritten to a shorter form: a description that states triggers only, a short

@@ -15,14 +15,14 @@ On a machine where the catalog is already registered, replace the first command 
 
 ## Step 2 — always-on rules
 
-The rules that bind every turn live in user memory, not in a skill. This block appends them once
-and is safe to re-run:
+The rules that bind every turn, `rules/always-on.md`, load with the plugin: a `SessionStart` hook
+prints them into the context at startup, after `/clear` and after compaction. They reach every host
+where the plugin is enabled and hooks run (Claude Code in a terminal or IDE, cloud sessions,
+Cowork). claude.ai chat runs no plugin hooks, so it gets the skills without these rules.
 
-```sh
-RULES=$(ls -t "$HOME"/.claude/plugins/cache/pedro-angel/engineering-discipline/*/rules/always-on.md | head -1)
-grep -q 'Reader-first communication' "$HOME/.claude/CLAUDE.md" 2>/dev/null \
-  || cat "$RULES" >> "$HOME/.claude/CLAUDE.md"
-```
+A machine that appended the rules to `~/.claude/CLAUDE.md` before the hook existed now loads them
+twice. Remove that section, from its heading `# Global rules — every session, every project` to
+the end of the appended block, and keep your own additions.
 
 ## Step 3 — verify
 
@@ -45,14 +45,7 @@ claude plugin update engineering-discipline@pedro-angel
 To update without running these commands, turn on auto-update for the marketplace in `/plugin` >
 Marketplaces.
 
-Step 2 appends the always-on rules once and does not update them. When CHANGELOG.md reports a
-change to `rules/always-on.md`, update the section in `~/.claude/CLAUDE.md` by hand and keep your own additions. This shows the
-difference from the section's heading to the end of the file:
-
-```sh
-RULES=$(ls -t "$HOME"/.claude/plugins/cache/pedro-angel/engineering-discipline/*/rules/always-on.md | head -1)
-sed -n '/^# Global rules — every session, every project/,$p' "$HOME/.claude/CLAUDE.md" | diff "$RULES" -
-```
+The always-on rules update with the plugin.
 
 ## Uninstalling
 
@@ -60,4 +53,4 @@ sed -n '/^# Global rules — every session, every project/,$p' "$HOME/.claude/CL
 claude plugin uninstall engineering-discipline@pedro-angel
 ```
 
-Then remove the every-turn section from `~/.claude/CLAUDE.md` if you no longer want the rules.
+The always-on rules go with it.
