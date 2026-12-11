@@ -9,7 +9,8 @@ Engineering discipline for Claude Code agents: 17 skills that load when a task m
 
 ```text
 skills/                 One directory per skill: SKILL.md with triggers, red flags, rules, enforcement.
-rules/always-on.md      The rules that bind every turn — append them to your ~/.claude/CLAUDE.md.
+rules/always-on.md      The rules that bind every turn, loaded at session start by the plugin's hook.
+hooks/hooks.json        The SessionStart hook that loads rules/always-on.md.
 scripts/checks/         The validators CI runs on this repo.
 INSTALL.md              Install, rules, verification, updates.
 ```
@@ -21,7 +22,7 @@ claude plugin marketplace add pedro-angel/claude-plugins
 claude plugin install engineering-discipline@pedro-angel
 ```
 
-Every commit on `main` is a new version. The always-on rules and the update commands are in **[INSTALL.md](INSTALL.md)**.
+Every commit on `main` is a new version. The always-on rules load with the plugin; verification and updates are in **[INSTALL.md](INSTALL.md)**.
 
 ## Scope
 
