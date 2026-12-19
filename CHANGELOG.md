@@ -8,6 +8,8 @@ up to v0.3.1 versions are git tags; after it the plugin declares no version and 
 
 ### Added
 
+- `rules/always-on.md` gains a rule: understand a failure before fixing it, and load
+  `root-cause-before-fix` for failures outside code.
 - `root-cause-before-fix`: for failures outside code (a missed event, a stale record, a skipped
   step, a failed handoff), rebuild the timeline from records, compare it with the operating model,
   name the contributing causes, and only then offer fixes as options tied to those causes.
