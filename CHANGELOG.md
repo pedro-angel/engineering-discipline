@@ -8,6 +8,9 @@ up to v0.3.1 versions are git tags; after it the plugin declares no version and 
 
 ### Added
 
+- `root-cause-before-fix`: for failures outside code (a missed event, a stale record, a skipped
+  step, a failed handoff), rebuild the timeline from records, compare it with the operating model,
+  name the contributing causes, and only then offer fixes as options tied to those causes.
 - A `SessionStart` hook (`hooks/hooks.json`) loads `rules/always-on.md` into every session, so the
   rules reach cloud sessions and other hosts where nothing is appended to `~/.claude/CLAUDE.md`.
   INSTALL.md step 2 no longer appends them: a machine that did should remove that section, or the

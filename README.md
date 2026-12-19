@@ -3,7 +3,7 @@
 [![checks](https://github.com/pedro-angel/engineering-discipline/actions/workflows/checks.yml/badge.svg)](https://github.com/pedro-angel/engineering-discipline/actions/workflows/checks.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Engineering discipline for Claude Code agents: 17 skills that load when a task matches, and a short set of always-on rules for every reply. Distributed as a Claude Code plugin.
+Engineering discipline for Claude Code agents: 18 skills that load when a task matches, and a short set of always-on rules for every reply. Distributed as a Claude Code plugin.
 
 ## What's in the repo
 
@@ -68,6 +68,7 @@ The skills work without those plugins.
 | Skill | Use it when |
 | --- | --- |
 | [evidence-over-deference](skills/evidence-over-deference/SKILL.md) | An instruction states a checkable fact, contradicts evidence, or picks an un-weighed direction |
+| [root-cause-before-fix](skills/root-cause-before-fix/SKILL.md) | Something went wrong outside code (a missed event, a stale record, a skipped step), or the user says the agent missed something |
 | [parallel-agent-fan-out](skills/parallel-agent-fan-out/SKILL.md) | Dispatching several write-capable subagents on one build |
 | [reversible-by-default-confirm-consequential](skills/reversible-by-default-confirm-consequential/SKILL.md) | Writing automation that sends, edits, pays, or pushes, or asked to tag, release, publish, or deploy |
 | [autonomous-self-improvement-loop-safety](skills/autonomous-self-improvement-loop-safety/SKILL.md) | Building automation that edits, tests, or deploys itself |
