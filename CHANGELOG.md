@@ -55,8 +55,9 @@ up to v0.3.1 versions are git tags; after it the plugin declares no version and 
 - `root-cause-before-fix`: in a comparison of replies with and without the skill, ten past failures
   with three runs each, the differences were small enough to be chance: 3.8 against 3.6 causes found
   of 4.8, usefulness 7.8 against 7.5 of 10. The always-on rule "Understand a failure before fixing
-  it" was loaded on both sides. It stays and no longer names the skill. It takes over two of its
-  demands: state what happened from the records, and call a quick repair a repair, not the fix.
+  it" was loaded on both sides. It stays and no longer names the skill. It takes over three
+  parts: state what happened from the records, call a quick repair a repair and not the fix, and
+  correct a mere slip without an analysis.
 - `decision-memory`: Claude Code's built-in memory defines the note store.
 - `spec-driven-development`: the superpowers and extended-superpowers plugins define the design
   chain. Its spec-reconciliation rule moved to `docs-as-deliverable`.
